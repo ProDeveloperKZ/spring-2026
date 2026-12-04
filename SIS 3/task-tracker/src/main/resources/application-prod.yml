@@ -1,0 +1,6 @@
+# Production profile: Swagger UI and raw OpenAPI docs are disabled (Week 10 slide 11 & 29).
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false

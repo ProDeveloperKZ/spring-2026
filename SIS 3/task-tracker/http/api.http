@@ -1,0 +1,143 @@
+@host = http://localhost:8080
+
+### ============================================================
+### 1. OpenAPI / Swagger & App Info
+### ============================================================
+
+### OpenAPI v1 JSON specification (200)
+GET {{host}}/v3/api-docs/v1
+Accept: application/json
+
+### Bound @ConfigurationProperties & active conditional notification channels (200)
+GET {{host}}/api/v1/info
+Accept: application/json
+
+### ============================================================
+### 2. Resilient Outbound RestClient (Resilience4j)
+### ============================================================
+
+### Look up assignee profile — returns REMOTE when directory is up, or FALLBACK when stopped (200)
+GET {{host}}/api/v1/assignees/rassul
+Accept: application/json
+
+### ============================================================
+### 3. Projects CRUD (Caffeine Cached Reads + Eviction on Writes)
+### ============================================================
+
+### List all projects (cached in Caffeine) (200)
+GET {{host}}/api/v1/projects
+Accept: application/json
+
+### Create a new project (evicts projects cache) (201 + Location)
+POST {{host}}/api/v1/projects
+Content-Type: application/json
+Accept: application/json
+
+{
+  "code": "SIS3",
+  "name": "SIS 3 Demo Project",
+  "description": "OpenAPI, resilient RestClient, AOP, Caffeine and Kafka"
+}
+
+> {%
+    client.test("Created project returns 201 and Location header", function () {
+        client.assert(response.status === 201, "Expected 201, got " + response.status);
+        client.assert(response.headers.valueOf("Location") !== null, "Missing Location header");
+    });
+    client.global.set("projectUrl", response.headers.valueOf("Location"));
+    client.global.set("projectId", response.body.id);
+%}
+
+### Get created project (cached by id) (200)
+GET {{projectUrl}}
+Accept: application/json
+
+### ============================================================
+### 4. Tasks CRUD + Kafka Domain Event Publication (AFTER_COMMIT)
+### ============================================================
+
+### List tasks paged and sorted by dueAt (200)
+GET {{host}}/api/v1/tasks?page=0&size=10&sort=dueAt,asc
+Accept: application/json
+
+### Create a task — publishes TaskCreated event to Kafka topic tasks.events (201 + Location)
+POST {{host}}/api/v1/tasks
+Content-Type: application/json
+Accept: application/json
+Idempotency-Key: 22222222-3333-4444-5555-666666666666
+
+{
+  "projectId": {{projectId}},
+  "title": "Demo Kafka event and DLT",
+  "description": "Triggers AFTER_COMMIT event to tasks.events",
+  "priority": "HIGH",
+  "assignee": "rassul",
+  "startAt": "2027-01-10T09:00:00Z",
+  "dueAt": "2027-01-12T18:00:00Z",
+  "labels": ["sis-3", "kafka"]
+}
+
+> {%
+    client.test("Created task returns 201 and Location header", function () {
+        client.assert(response.status === 201, "Expected 201, got " + response.status);
+        client.assert(response.headers.valueOf("Location") !== null, "Missing Location header");
+    });
+    client.global.set("taskUrl", response.headers.valueOf("Location"));
+    client.global.set("taskId", response.body.id);
+%}
+
+### Transition task TODO -> IN_PROGRESS (publishes TaskStatusChanged:IN_PROGRESS to Kafka) (200)
+PATCH {{taskUrl}}/status
+Content-Type: application/json
+Accept: application/json
+
+{
+  "status": "IN_PROGRESS"
+}
+
+### ============================================================
+### 5. Kafka Audit Log & Poison-Message -> Dead-Letter Topic Demo
+### ============================================================
+
+### Inspect audit entries written by the idempotent Kafka consumer (200)
+GET {{host}}/api/v1/audit-events
+Accept: application/json
+
+### Send a poison message (taskId=-1, blank title) -> routed to tasks.events.DLT (202)
+POST {{host}}/api/v1/events/poison?reason=LiveDefensePoisonDemo
+Accept: application/json
+
+### ============================================================
+### 6. Unified ProblemDetail Error Examples
+### ============================================================
+
+### 400 — Validation failure
+POST {{host}}/api/v1/tasks
+Content-Type: application/json
+Accept: application/json
+
+{
+  "projectId": -1,
+  "title": "ab",
+  "priority": null
+}
+
+### 404 — Non-existent task
+GET {{host}}/api/v1/tasks/99999
+Accept: application/json
+
+### 409 — Deleting project that still has tasks
+DELETE {{projectUrl}}
+Accept: application/json
+
+### ============================================================
+### 7. Cleanup (204 No Content)
+### ============================================================
+
+### Delete task (204)
+DELETE {{taskUrl}}
+Accept: application/json
+
+### Delete project (204)
+DELETE {{projectUrl}}
+Accept: application/json

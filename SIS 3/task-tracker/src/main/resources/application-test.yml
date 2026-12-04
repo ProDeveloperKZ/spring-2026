@@ -1,0 +1,21 @@
+spring:
+  kafka:
+    admin:
+      auto-create: false
+    listener:
+      auto-startup: false
+
+tasktracker:
+  workspace-name: KBTU Task Tracker (test)
+  max-tasks-per-project: 10
+  default-due-window: PT24H
+  notifications:
+    webhook-enabled: false
+  kafka:
+    partitions: 1
+    concurrency: 1
+
+logging:
+  level:
+    kz.kbtu.tasktracker: info
+    org.hibernate.SQL: debug

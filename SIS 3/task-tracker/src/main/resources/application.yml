@@ -1,0 +1,113 @@
+spring:
+  application:
+    name: task-tracker
+  profiles:
+    default: dev
+  mvc:
+    problemdetails:
+      enabled: true
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/tasktracker}
+    username: ${DB_USER:tasktracker}
+    password: ${DB_PASSWORD:}
+    hikari:
+      maximum-pool-size: 10
+      connection-timeout: 5000
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc.batch_size: 50
+        order_inserts: true
+        order_updates: true
+        generate_statistics: true
+  flyway:
+    locations: classpath:db/migration
+  data:
+    web:
+      pageable:
+        default-page-size: 20
+        max-page-size: 100
+  cache:
+    type: caffeine
+    cache-names: projects, projectById
+    caffeine:
+      spec: maximumSize=500,expireAfterWrite=10m
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:29092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      acks: all
+      properties:
+        spring.json.add.type.headers: false
+    consumer:
+      group-id: task-audit-service
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      properties:
+        spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JsonDeserializer
+        spring.json.value.default.type: kz.kbtu.tasktracker.events.TaskDomainEvent
+        spring.json.trusted.packages: kz.kbtu.tasktracker.events
+        spring.json.use.type.headers: false
+
+server:
+  port: ${SERVER_PORT:8080}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+
+tasktracker:
+  workspace-name: KBTU Task Tracker
+  max-tasks-per-project: 50
+  default-due-window: PT48H
+  notifications:
+    log-enabled: true
+    webhook-enabled: false
+    webhook-url: ${TASKTRACKER_WEBHOOK_URL:http://localhost:9000/hooks/tasks}
+  directory:
+    base-url: ${DIRECTORY_BASE_URL:http://localhost:9090}
+    connect-timeout: 1s
+    read-timeout: 2s
+  kafka:
+    topic: tasks.events
+    dlt-topic: tasks.events.DLT
+    partitions: 3
+    concurrency: 3
+
+resilience4j:
+  retry:
+    instances:
+      directory:
+        max-attempts: 3
+        wait-duration: 200ms
+        enable-exponential-backoff: true
+        exponential-backoff-multiplier: 2
+        retry-exceptions:
+          - org.springframework.web.client.ResourceAccessException
+          - kz.kbtu.tasktracker.directory.DirectoryUnavailableException
+        ignore-exceptions:
+          - kz.kbtu.tasktracker.directory.DirectoryClientException
+  circuitbreaker:
+    instances:
+      directory:
+        sliding-window-type: COUNT_BASED
+        sliding-window-size: 6
+        minimum-number-of-calls: 4
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 15s
+        permitted-number-of-calls-in-half-open-state: 2
+        record-exceptions:
+          - org.springframework.web.client.ResourceAccessException
+          - kz.kbtu.tasktracker.directory.DirectoryUnavailableException
+        ignore-exceptions:
+          - kz.kbtu.tasktracker.directory.DirectoryClientException
+
+logging:
+  level:
+    org.hibernate.engine.internal.StatisticalLoggingSessionEventListener: warn
