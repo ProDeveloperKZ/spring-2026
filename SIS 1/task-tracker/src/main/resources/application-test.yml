@@ -1,0 +1,10 @@
+tasktracker:
+  workspace-name: KBTU Task Tracker (test)
+  max-tasks-per-project: 10
+  default-due-window: PT24H
+  notifications:
+    webhook-enabled: false
+
+logging:
+  level:
+    kz.kbtu.tasktracker: info

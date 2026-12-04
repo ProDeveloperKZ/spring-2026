@@ -1,0 +1,13 @@
+target/
+**/target/
+.idea/
+**/.idea/
+*.iml
+*.iws
+*.ipr
+.DS_Store
+**/.DS_Store
+.env
+**/.env
+HELP.md
+**/HELP.md

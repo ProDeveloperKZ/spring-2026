@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: task-tracker
+  profiles:
+    default: dev
+  mvc:
+    problemdetails:
+      enabled: true
+
+server:
+  port: ${SERVER_PORT:8080}
+
+tasktracker:
+  workspace-name: KBTU Task Tracker
+  max-tasks-per-project: 50
+  default-due-window: PT48H
+  notifications:
+    log-enabled: true
+    webhook-enabled: false
+    webhook-url: ${TASKTRACKER_WEBHOOK_URL:http://localhost:9000/hooks/tasks}
