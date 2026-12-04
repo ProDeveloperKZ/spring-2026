@@ -1,0 +1,48 @@
+spring:
+  application:
+    name: task-tracker
+  profiles:
+    default: dev
+  mvc:
+    problemdetails:
+      enabled: true
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/tasktracker}
+    username: ${DB_USER:tasktracker}
+    password: ${DB_PASSWORD:}
+    hikari:
+      maximum-pool-size: 10
+      connection-timeout: 5000
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc.batch_size: 50
+        order_inserts: true
+        order_updates: true
+        generate_statistics: true
+  flyway:
+    locations: classpath:db/migration
+  data:
+    web:
+      pageable:
+        default-page-size: 20
+        max-page-size: 100
+
+server:
+  port: ${SERVER_PORT:8080}
+
+tasktracker:
+  workspace-name: KBTU Task Tracker
+  max-tasks-per-project: 50
+  default-due-window: PT48H
+  notifications:
+    log-enabled: true
+    webhook-enabled: false
+    webhook-url: ${TASKTRACKER_WEBHOOK_URL:http://localhost:9000/hooks/tasks}
+
+logging:
+  level:
+    org.hibernate.engine.internal.StatisticalLoggingSessionEventListener: warn

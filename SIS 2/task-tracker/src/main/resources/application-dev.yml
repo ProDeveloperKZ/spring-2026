@@ -1,0 +1,17 @@
+spring:
+  datasource:
+    password: ${DB_PASSWORD:tasktracker}
+  flyway:
+    locations: classpath:db/migration,classpath:db/seed
+
+tasktracker:
+  workspace-name: KBTU Task Tracker (dev)
+  max-tasks-per-project: 100
+  default-due-window: PT72H
+  notifications:
+    webhook-enabled: true
+
+logging:
+  level:
+    kz.kbtu.tasktracker: debug
+    org.hibernate.SQL: debug

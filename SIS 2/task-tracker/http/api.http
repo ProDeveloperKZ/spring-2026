@@ -1,0 +1,218 @@
+@host = http://localhost:8080
+
+### ============================================================
+### 1. App Info — @ConfigurationProperties & conditional bean
+### ============================================================
+
+### Get bound configuration and active notification channels (200)
+GET {{host}}/api/v1/info
+Accept: application/json
+
+### ============================================================
+### 2. Projects CRUD (Happy Path)
+### ============================================================
+
+### List all projects (200)
+GET {{host}}/api/v1/projects
+Accept: application/json
+
+### Create a new project (201 + Location)
+POST {{host}}/api/v1/projects
+Content-Type: application/json
+Accept: application/json
+
+{
+  "code": "SIS2",
+  "name": "SIS 2 Demo Project",
+  "description": "Created from IntelliJ HTTP Client"
+}
+
+> {%
+    client.test("Created project returns 201 and Location header", function () {
+        client.assert(response.status === 201, "Expected 201, got " + response.status);
+        client.assert(response.headers.valueOf("Location") !== null, "Missing Location header");
+    });
+    client.global.set("projectUrl", response.headers.valueOf("Location"));
+    client.global.set("projectId", response.body.id);
+%}
+
+### Get created project using Location URI (200)
+GET {{projectUrl}}
+Accept: application/json
+
+### Update created project (200)
+PUT {{projectUrl}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "code": "SIS2",
+  "name": "SIS 2 Updated Project",
+  "description": "Updated description via PUT"
+}
+
+### ============================================================
+### 3. Tasks CRUD, Paging & Labels (Happy Path)
+### ============================================================
+
+### List tasks paged and sorted by dueAt (200)
+GET {{host}}/api/v1/tasks?page=0&size=10&sort=dueAt,asc
+Accept: application/json
+
+### Filter tasks by project and status (200)
+GET {{host}}/api/v1/tasks?projectId=1&status=TODO&page=0&size=5
+Accept: application/json
+
+### Create a task with labels and Idempotency-Key (201 + Location)
+POST {{host}}/api/v1/tasks
+Content-Type: application/json
+Accept: application/json
+Idempotency-Key: 11111111-2222-3333-4444-555555555555
+
+{
+  "projectId": {{projectId}},
+  "title": "Verify PostgreSQL migrations",
+  "description": "Check V1..V3 and Testcontainers",
+  "priority": "HIGH",
+  "assignee": "rassul",
+  "startAt": "2027-01-10T09:00:00Z",
+  "dueAt": "2027-01-12T18:00:00Z",
+  "labels": ["sis-2", "flyway"]
+}
+
+> {%
+    client.test("Created task returns 201 and Location header", function () {
+        client.assert(response.status === 201, "Expected 201, got " + response.status);
+        client.assert(response.headers.valueOf("Location") !== null, "Missing Location header");
+    });
+    client.global.set("taskUrl", response.headers.valueOf("Location"));
+    client.global.set("taskId", response.body.id);
+%}
+
+### Retry same POST with same Idempotency-Key (persisted in PostgreSQL) -> same task (201)
+POST {{host}}/api/v1/tasks
+Content-Type: application/json
+Accept: application/json
+Idempotency-Key: 11111111-2222-3333-4444-555555555555
+
+{
+  "projectId": {{projectId}},
+  "title": "Verify PostgreSQL migrations",
+  "description": "Check V1..V3 and Testcontainers",
+  "priority": "HIGH",
+  "assignee": "rassul",
+  "startAt": "2027-01-10T09:00:00Z",
+  "dueAt": "2027-01-12T18:00:00Z",
+  "labels": ["sis-2", "flyway"]
+}
+
+### Get created task using Location URI (200)
+GET {{taskUrl}}
+Accept: application/json
+
+### Add a label to the task (200)
+POST {{taskUrl}}/labels
+Content-Type: application/json
+Accept: application/json
+
+{
+  "label": "testcontainers"
+}
+
+### Update task details via PUT (200)
+PUT {{taskUrl}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "title": "Verify PostgreSQL + Flyway + MapStruct",
+  "description": "Updated task description",
+  "priority": "CRITICAL",
+  "assignee": "rassul",
+  "startAt": "2027-01-10T09:00:00Z",
+  "dueAt": "2027-01-15T18:00:00Z",
+  "labels": ["sis-2", "flyway", "mapstruct"]
+}
+
+### Move task TODO -> IN_PROGRESS (200)
+PATCH {{taskUrl}}/status
+Content-Type: application/json
+Accept: application/json
+
+{
+  "status": "IN_PROGRESS"
+}
+
+### Move task IN_PROGRESS -> DONE (200)
+PATCH {{taskUrl}}/status
+Content-Type: application/json
+Accept: application/json
+
+{
+  "status": "DONE"
+}
+
+### ============================================================
+### 4. Error Scenarios — Unified ProblemDetail Format
+### ============================================================
+
+### 400 — Bean Validation failure
+POST {{host}}/api/v1/tasks
+Content-Type: application/json
+Accept: application/json
+
+{
+  "projectId": -1,
+  "title": "ab",
+  "priority": null
+}
+
+### 400 — Custom @ValidTaskWindow failure
+POST {{host}}/api/v1/tasks
+Content-Type: application/json
+Accept: application/json
+
+{
+  "projectId": {{projectId}},
+  "title": "Inverted window task",
+  "priority": "MEDIUM",
+  "startAt": "2027-02-10T12:00:00Z",
+  "dueAt": "2027-02-09T12:00:00Z"
+}
+
+### 400 — Wrong path variable type
+GET {{host}}/api/v1/tasks/abc
+Accept: application/json
+
+### 404 — Non-existent task id
+GET {{host}}/api/v1/tasks/99999
+Accept: application/json
+
+### 409 — Invalid status transition (DONE -> IN_PROGRESS)
+PATCH {{taskUrl}}/status
+Content-Type: application/json
+Accept: application/json
+
+{
+  "status": "IN_PROGRESS"
+}
+
+### 409 — Deleting a project that still has tasks
+DELETE {{projectUrl}}
+Accept: application/json
+
+### 406 — Unsupported Accept header
+GET {{host}}/api/v1/tasks
+Accept: application/xml
+
+### ============================================================
+### 5. Cleanup (204 No Content)
+### ============================================================
+
+### Delete created task (204)
+DELETE {{taskUrl}}
+Accept: application/json
+
+### Delete created project (204)
+DELETE {{projectUrl}}
+Accept: application/json
