@@ -31,12 +31,7 @@ import org.testcontainers.containers.PostgreSQLContainer;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 
-/**
- * End-to-end Kafka test on EmbeddedKafka + real PostgreSQL 16 (Week 11 / SIS 3):
- * 1) AFTER_COMMIT domain event produced with key = taskId -> consumed into task_audit_log
- * 2) Duplicate eventId deduplicated via processed_events (idempotent consumer)
- * 3) Poison message routed by DefaultErrorHandler -> tasks.events.DLT
- */
+// End-to-end Kafka test: publish, dedupe, dead-letter topic
 @SpringBootTest(properties = {
         "spring.kafka.bootstrap-servers=${spring.embedded.kafka.brokers}",
         "spring.kafka.admin.auto-create=true",
@@ -59,7 +54,7 @@ class TaskKafkaIntegrationTest {
 
     @Test
     void publishesAfterCommitDeduplicatesRetriesAndRoutesPoisonMessageToDlt() throws Exception {
-        // 1. Creating a task commits to PostgreSQL, then AFTER_COMMIT publishes to tasks.events
+        // 1. Create a task -> event goes to Kafka
         TaskResult created = taskService.create(new CreateTaskCommand(
                 new ProjectId(1),
                 "Kafka end-to-end task",
@@ -80,13 +75,13 @@ class TaskKafkaIntegrationTest {
         assertThat(entries.get(0).getEventType()).isEqualTo("TaskCreated");
         assertThat(entries.get(0).getProjectCode()).isEqualTo("KBTU");
 
-        // 2. Re-delivering the exact same eventId must be ignored by the idempotent consumer
+        // 2. Same event twice -> processed once
         UUID sameEventId = entries.get(0).getEventId();
         var duplicate = new TaskDomainEvent(
                 sameEventId, taskId, "KBTU", "Kafka end-to-end task", "TaskCreated", Instant.now());
         producer.publish(duplicate).get();
 
-        // Publish a second distinct event on the same key to guarantee the duplicate was processed before checking
+        // Send another event so we know the duplicate was handled
         var secondEvent = TaskDomainEvent.of(
                 taskId, "KBTU", "Kafka end-to-end task", "TaskUpdated", Instant.now());
         producer.publish(secondEvent).get();
@@ -98,7 +93,7 @@ class TaskKafkaIntegrationTest {
         assertThat(afterDup).extracting(TaskAuditEntry::getEventType)
                 .containsExactly("TaskCreated", "TaskUpdated");
 
-        // 3. Poison message (taskId = -1, blank title) -> InvalidTaskEventException -> tasks.events.DLT
+        // 3. Bad event -> dead-letter topic
         Map<String, Object> dltProps = KafkaTestUtils.consumerProps("dlt-verifier", "true", embeddedKafka);
         dltProps.put(ConsumerConfig.AUTO_OFFSET_RESET_CONFIG, "earliest");
         dltProps.put(ConsumerConfig.KEY_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class);

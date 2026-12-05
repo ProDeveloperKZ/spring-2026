@@ -39,7 +39,7 @@ import org.mockito.Captor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-/** Unit tests for TaskService with Mockito — no Spring context, no database. */
+// Unit tests with Mockito, no Spring
 @ExtendWith(MockitoExtension.class)
 class TaskServiceTest {
 

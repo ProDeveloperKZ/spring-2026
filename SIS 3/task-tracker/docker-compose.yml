@@ -1,5 +1,5 @@
-# Local dev infrastructure: PostgreSQL 16 + Apache Kafka 3.8 (KRaft, no ZooKeeper).
-# Throwaway credentials for local development only.
+# Local PostgreSQL and Kafka for development
+# Local-only passwords
 services:
   postgres:
     image: postgres:16-alpine

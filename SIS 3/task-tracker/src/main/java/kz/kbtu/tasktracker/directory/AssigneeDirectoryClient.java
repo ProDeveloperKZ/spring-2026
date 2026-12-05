@@ -4,7 +4,7 @@ import org.springframework.http.HttpStatusCode;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 
-/** Low-level outbound REST client translating remote 4xx/5xx into domain exceptions (Week 10 slide 21). */
+// HTTP client for the external assignee directory
 @Component
 public class AssigneeDirectoryClient {
 

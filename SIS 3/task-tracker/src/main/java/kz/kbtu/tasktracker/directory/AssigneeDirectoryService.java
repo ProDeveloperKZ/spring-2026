@@ -6,10 +6,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
-/**
- * Resilient facade over AssigneeDirectoryClient (Week 10 slides 24-27):
- * configured timeouts + idempotent retries + circuit breaker + honest degraded fallback.
- */
+// Calls the directory with retry, circuit breaker and fallback
 @Service
 public class AssigneeDirectoryService {
 

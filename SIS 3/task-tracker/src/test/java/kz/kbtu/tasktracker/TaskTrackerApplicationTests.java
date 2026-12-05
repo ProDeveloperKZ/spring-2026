@@ -66,7 +66,7 @@ class TaskTrackerApplicationTests {
         assertThat(first).hasSizeGreaterThanOrEqualTo(2);
         assertThat(((CaffeineCache) projectsCache).getNativeCache().estimatedSize()).isGreaterThanOrEqualTo(1);
 
-        // Creating a project evicts the "projects" cache so subsequent reads see the new entry
+        // Creating a project clears the cache
         ProjectResponse added = projectService.create(new CreateProjectRequest("CACHE1", "Cached Test", null));
         try {
             assertThat(((CaffeineCache) projectsCache).getNativeCache().asMap()).isEmpty();

@@ -1,5 +1,2 @@
-/**
- * Pure domain model for tasks: aggregate root, value objects, domain exceptions and repository port.
- * No Spring or JPA imports live in this package.
- */
+/** Task domain: plain Java, no Spring or JPA. */
 package kz.kbtu.tasktracker.task.domain;

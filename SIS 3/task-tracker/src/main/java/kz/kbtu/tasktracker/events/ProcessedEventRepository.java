@@ -7,7 +7,7 @@ import java.util.UUID;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
-/** Atomic deduplication store using PostgreSQL ON CONFLICT DO NOTHING (Week 11 slide 26). */
+// Remembers processed events to skip duplicates
 @Repository
 public class ProcessedEventRepository {
 

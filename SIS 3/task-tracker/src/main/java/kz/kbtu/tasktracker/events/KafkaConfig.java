@@ -12,9 +12,7 @@ import org.springframework.kafka.listener.DefaultErrorHandler;
 import org.springframework.kafka.support.serializer.DeserializationException;
 import org.springframework.util.backoff.FixedBackOff;
 
-/**
- * Week 11 slides 25 and 28: topic declarations + retry with backoff + Dead-Letter Topic recoverer.
- */
+// Kafka topics, retries and dead-letter topic
 @Configuration(proxyBeanMethods = false)
 @EnableConfigurationProperties(KafkaTopicProperties.class)
 public class KafkaConfig {

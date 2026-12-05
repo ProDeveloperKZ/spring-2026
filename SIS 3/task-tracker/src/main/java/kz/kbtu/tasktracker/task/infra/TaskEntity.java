@@ -22,10 +22,7 @@ import jakarta.persistence.Version;
 import kz.kbtu.tasktracker.task.domain.TaskPriority;
 import kz.kbtu.tasktracker.task.domain.TaskStatus;
 
-/**
- * Persistence model for Task. Only TaskEntityMapper and classes in task.infra touch it;
- * it never leaves this package or appears in controller responses.
- */
+// Database entity for a task (used only in infra)
 @Entity
 @Table(name = "tasks")
 public class TaskEntity {

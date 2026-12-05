@@ -1,4 +1,4 @@
-# Local PostgreSQL 16 database for the dev profile. Throwaway local credentials only.
+# Local PostgreSQL for development
 services:
   postgres:
     image: postgres:16-alpine

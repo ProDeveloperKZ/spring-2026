@@ -9,11 +9,7 @@ import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
-/**
- * Week 9 / Practice 5: logs execution time for every service-layer call using a monotonic clock.
- * Runs as the outermost aspect so the measurement includes transaction and cache overhead.
- * Arguments are intentionally not logged to avoid leaking sensitive data.
- */
+// Logs how long each service method takes
 @Aspect
 @Component
 @Order(Ordered.HIGHEST_PRECEDENCE)

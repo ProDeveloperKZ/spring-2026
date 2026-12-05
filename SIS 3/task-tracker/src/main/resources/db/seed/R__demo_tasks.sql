@@ -1,5 +1,5 @@
--- Dev-only repeatable seed migration (loaded only when spring.profiles.active=dev).
--- High IDs (100001+) stay clear of tasks_seq (starts at 100).
+-- Demo data, loaded only in the dev profile
+-- Big ids so they don't clash with generated ids
 INSERT INTO tasks (id, version, project_id, title, description, priority, status, assignee, start_at, due_at, created_at, updated_at)
 VALUES
     (100001, 0, 1, 'Design REST API contract', 'Define endpoints, DTOs, Bean Validation and ProblemDetail errors',

@@ -137,7 +137,7 @@ class TaskApiIntegrationTest {
                 .andExpect(jsonPath("$.type").value("https://tasktracker.kbtu.kz/errors/validation"))
                 .andExpect(jsonPath("$.errors", hasSize(greaterThanOrEqualTo(3))));
 
-        // 400: custom @ValidTaskWindow
+        // 400: due date before start
         mvc.perform(post("/api/v1/tasks")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
@@ -158,7 +158,7 @@ class TaskApiIntegrationTest {
                 .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON))
                 .andExpect(jsonPath("$.type").value("https://tasktracker.kbtu.kz/errors/type-mismatch"));
 
-        // 400: @Positive on path variable
+        // 400: negative id
         mvc.perform(get("/api/v1/tasks/-5"))
                 .andExpect(status().isBadRequest())
                 .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON))

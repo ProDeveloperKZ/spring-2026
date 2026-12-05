@@ -11,11 +11,7 @@ import org.springframework.messaging.handler.annotation.Header;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
-/**
- * Idempotent Kafka consumer in its own consumer group (Week 11 slide 26).
- * Deduplication row in processed_events and audit entry in task_audit_log commit in one transaction.
- * Poison events throw InvalidTaskEventException and are routed by DefaultErrorHandler to tasks.events.DLT.
- */
+// Reads task events from Kafka and saves them to the audit log
 @Component
 public class TaskAuditListener {
 

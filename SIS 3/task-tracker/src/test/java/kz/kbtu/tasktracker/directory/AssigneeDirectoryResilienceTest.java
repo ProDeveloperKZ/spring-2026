@@ -28,10 +28,7 @@ import org.testcontainers.containers.PostgreSQLContainer;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 
-/**
- * Proves timeouts, retries, circuit breaker opening, and honest fallback against a local stub HTTP server
- * simulating slow responses and outages (Week 10 slides 24-28).
- */
+// Tests timeouts, retries, circuit breaker and fallback
 @SpringBootTest
 @ActiveProfiles("test")
 @Testcontainers(disabledWithoutDocker = true)
@@ -131,7 +128,7 @@ class AssigneeDirectoryResilienceTest {
     void opensCircuitBreakerAfterRepeated5xxAndShortCircuitsFurtherCalls() {
         mode.set("ERROR_500");
 
-        // 2 calls × 3 attempts = 6 failures >= minimum-number-of-calls (4) -> breaker opens
+        // 6 failures -> circuit breaker opens
         assertThat(service.lookup("rassul").source()).isEqualTo("FALLBACK");
         assertThat(service.lookup("rassul").source()).isEqualTo("FALLBACK");
 

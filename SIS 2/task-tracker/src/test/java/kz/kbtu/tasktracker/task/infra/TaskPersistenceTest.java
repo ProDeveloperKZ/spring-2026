@@ -39,11 +39,7 @@ import org.testcontainers.containers.PostgreSQLContainer;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 
-/**
- * Repository integration test against real PostgreSQL 16 via Testcontainers.
- * Flyway migrates V1..V3 automatically, verifying migrations, N+1 fixes, paging,
- * mapper round-trip, partial unique index, and @Version optimistic locking.
- */
+// Repository tests on real PostgreSQL (Testcontainers)
 @DataJpaTest
 @ActiveProfiles("test")
 @AutoConfigureTestDatabase(replace = Replace.NONE)
@@ -108,21 +104,21 @@ class TaskPersistenceTest {
         stats.clear();
         var naive = queries.listNaive(KBTU.value());
         assertThat(naive).hasSize(5).allSatisfy(s -> assertThat(s.labelCount()).isEqualTo(2L));
-        // 1 query for project code + 1 query for tasks + 5 queries for labels
+        // N+1: 1 + 1 + 5 queries
         assertThat(stats.getPrepareStatementCount()).isEqualTo(1 + 1 + 5);
 
         em.clear();
         stats.clear();
         var graphed = queries.listWithEntityGraph(KBTU.value());
         assertThat(graphed).hasSize(5).allSatisfy(s -> assertThat(s.labelCount()).isEqualTo(2L));
-        // 1 query for project code + 1 EntityGraph join query
+        // EntityGraph: 2 queries
         assertThat(stats.getPrepareStatementCount()).isEqualTo(2);
 
         em.clear();
         stats.clear();
         var projected = queries.listProjection(KBTU.value());
         assertThat(projected).hasSize(5).allSatisfy(s -> assertThat(s.labelCount()).isEqualTo(2L));
-        // 1 single aggregated SQL query
+        // Projection: 1 query
         assertThat(stats.getPrepareStatementCount()).isEqualTo(1);
     }
 

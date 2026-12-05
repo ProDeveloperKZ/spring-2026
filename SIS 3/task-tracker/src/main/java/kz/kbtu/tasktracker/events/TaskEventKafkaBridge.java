@@ -4,10 +4,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.event.TransactionPhase;
 import org.springframework.transaction.event.TransactionalEventListener;
 
-/**
- * Week 11 slide 12: forwards domain events to Kafka only AFTER the DB transaction commits,
- * so rolled-back changes never leak into Kafka.
- */
+// Sends events to Kafka only after the database commit
 @Component
 class TaskEventKafkaBridge {
 

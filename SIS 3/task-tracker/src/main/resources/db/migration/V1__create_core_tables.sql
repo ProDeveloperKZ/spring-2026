@@ -1,5 +1,5 @@
--- Version 1: core tables for projects and tasks.
--- Sequences use INCREMENT BY 50 to match Hibernate's allocationSize = 50 for batched inserts.
+-- Core tables: projects and tasks
+-- Step 50 matches Hibernate allocationSize
 CREATE SEQUENCE projects_seq START WITH 100 INCREMENT BY 50;
 CREATE SEQUENCE tasks_seq START WITH 100 INCREMENT BY 50;
 
@@ -28,7 +28,7 @@ CREATE TABLE tasks (
     CHECK (due_at > start_at)
 );
 
--- Labels belong strictly to the Task aggregate (LAZY @ElementCollection).
+-- Task labels
 CREATE TABLE task_labels (
     task_id BIGINT      NOT NULL REFERENCES tasks (id) ON DELETE CASCADE,
     label   VARCHAR(32) NOT NULL,

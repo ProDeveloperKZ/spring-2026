@@ -3,7 +3,7 @@ package kz.kbtu.tasktracker.events;
 import java.time.Instant;
 import java.util.UUID;
 
-/** Immutable domain fact named in the past tense (Week 11 slide 29). */
+// Event about a change to a task
 public record TaskDomainEvent(
         UUID eventId,
         long taskId,

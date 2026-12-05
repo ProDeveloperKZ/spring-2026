@@ -15,13 +15,13 @@ import org.springframework.data.repository.query.Param;
 
 public interface SpringDataTasks extends JpaRepository<TaskEntity, Long> {
 
-    /** Derived query (Practice 4). */
+    // Query generated from the method name
     long countByProjectId(long projectId);
 
-    /** Derived query without fetch plan — touching labels triggers N+1 (demonstrated in TaskPersistenceTest). */
+    // Loads labels lazily (can cause N+1)
     List<TaskEntity> findByProjectIdOrderByIdAsc(long projectId);
 
-    /** EntityGraph loads labels in one SQL query instead of 1 + N. */
+    // Loads tasks with labels in one query (avoids N+1)
     @EntityGraph(attributePaths = "labels")
     @Query("select t from TaskEntity t where t.projectId = :projectId order by t.id asc")
     List<TaskEntity> findByProjectIdWithLabels(@Param("projectId") long projectId);
@@ -44,7 +44,7 @@ public interface SpringDataTasks extends JpaRepository<TaskEntity, Long> {
             @Param("title") String title,
             @Param("excludeId") Long excludeId);
 
-    /** Aggregated projection in a single SQL query (no entities, no N+1). */
+    // Returns only the needed columns in one query
     @Query("""
             select new kz.kbtu.tasktracker.task.app.TaskSummary(
                 t.id, t.projectId, p.code, t.title, t.priority, t.status,
@@ -58,7 +58,7 @@ public interface SpringDataTasks extends JpaRepository<TaskEntity, Long> {
             """)
     List<TaskSummary> findSummariesByProject(@Param("projectId") long projectId);
 
-    /** Paged and filterable projection query (Practice 4 + SIS 2). */
+    // Paged list with optional filters
     @Query(
             value = """
                     select new kz.kbtu.tasktracker.task.app.TaskSummary(

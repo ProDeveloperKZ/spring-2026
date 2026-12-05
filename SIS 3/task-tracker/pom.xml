@@ -39,7 +39,7 @@
             <artifactId>spring-boot-starter-data-jpa</artifactId>
         </dependency>
 
-        <!-- Week 9 / Practice 5: AOP + bounded Caffeine cache -->
+        <!-- AOP and cache -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-aop</artifactId>
@@ -53,7 +53,7 @@
             <artifactId>caffeine</artifactId>
         </dependency>
 
-        <!-- Week 10 / Practice 6: OpenAPI / Swagger UI + Resilience4j -->
+        <!-- Swagger UI and Resilience4j -->
         <dependency>
             <groupId>org.springdoc</groupId>
             <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
@@ -65,13 +65,13 @@
             <version>${resilience4j.version}</version>
         </dependency>
 
-        <!-- Week 11: Spring for Apache Kafka (version managed by Boot BOM) -->
+        <!-- Kafka -->
         <dependency>
             <groupId>org.springframework.kafka</groupId>
             <artifactId>spring-kafka</artifactId>
         </dependency>
 
-        <!-- Weeks 5-6: Flyway + PostgreSQL -->
+        <!-- Database -->
         <dependency>
             <groupId>org.flywaydb</groupId>
             <artifactId>flyway-core</artifactId>
@@ -86,7 +86,7 @@
             <scope>runtime</scope>
         </dependency>
 
-        <!-- Week 7: MapStruct + Week 2: Configuration processor -->
+        <!-- MapStruct and config processor -->
         <dependency>
             <groupId>org.mapstruct</groupId>
             <artifactId>mapstruct</artifactId>

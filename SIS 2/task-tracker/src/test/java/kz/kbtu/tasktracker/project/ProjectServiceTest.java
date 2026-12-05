@@ -22,7 +22,7 @@ import org.mockito.Captor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-/** Unit tests for ProjectService with Mockito — no Spring context. */
+// Unit tests with Mockito, no Spring
 @ExtendWith(MockitoExtension.class)
 class ProjectServiceTest {
 
