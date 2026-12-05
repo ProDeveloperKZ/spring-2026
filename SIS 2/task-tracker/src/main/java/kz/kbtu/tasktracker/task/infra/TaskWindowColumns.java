@@ -10,3 +10,4 @@ public record TaskWindowColumns(
         @Column(name = "start_at", nullable = false) Instant startAt,
         @Column(name = "due_at", nullable = false) Instant dueAt) {
 }
+

@@ -6,3 +6,4 @@ public class DuplicateTaskTitleException extends TaskException {
         super("Active task '" + title + "' already exists in project " + projectCode);
     }
 }
+

@@ -55,3 +55,4 @@ class TaskTest {
                 .isInstanceOf(TaskNotEditableException.class);
     }
 }
+

@@ -8,3 +8,4 @@ public record AssigneeProfile(
         @Schema(example = "SITE · Software Engineering") String department,
         @Schema(example = "REMOTE", allowableValues = {"REMOTE", "FALLBACK"}) String source) {
 }
+

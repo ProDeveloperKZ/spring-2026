@@ -140,3 +140,4 @@ class TaskServiceTest {
                 .isInstanceOf(NotFoundException.class);
     }
 }
+

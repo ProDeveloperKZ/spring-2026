@@ -18,7 +18,7 @@ public class OpenApiConfig {
                 .info(new Info()
                         .title("Task Tracker API")
                         .version("1.0.0")
-                        .description("INFT3132 Course Project — Task management REST API with resilient outbound client and Kafka events")
+                        .description("INFT3132 Course Project - Task management REST API with resilient outbound client and Kafka events")
                         .contact(new Contact().name("KBTU SITE · INFT3132")))
                 .components(new Components().addSecuritySchemes(
                         "bearer",
@@ -36,3 +36,4 @@ public class OpenApiConfig {
                 .build();
     }
 }
+

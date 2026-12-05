@@ -1,9 +1,5 @@
 @host = http://localhost:8080
 
-### ============================================================
-### 1. OpenAPI / Swagger & App Info
-### ============================================================
-
 ### OpenAPI v1 JSON specification (200)
 GET {{host}}/v3/api-docs/v1
 Accept: application/json
@@ -12,17 +8,9 @@ Accept: application/json
 GET {{host}}/api/v1/info
 Accept: application/json
 
-### ============================================================
-### 2. Resilient Outbound RestClient (Resilience4j)
-### ============================================================
-
-### Look up assignee profile — returns REMOTE when directory is up, or FALLBACK when stopped (200)
+### Look up assignee profile - returns REMOTE when directory is up, or FALLBACK when stopped (200)
 GET {{host}}/api/v1/assignees/rassul
 Accept: application/json
-
-### ============================================================
-### 3. Projects CRUD (Caffeine Cached Reads + Eviction on Writes)
-### ============================================================
 
 ### List all projects (cached in Caffeine) (200)
 GET {{host}}/api/v1/projects
@@ -52,15 +40,11 @@ Accept: application/json
 GET {{projectUrl}}
 Accept: application/json
 
-### ============================================================
-### 4. Tasks CRUD + Kafka Domain Event Publication (AFTER_COMMIT)
-### ============================================================
-
 ### List tasks paged and sorted by dueAt (200)
 GET {{host}}/api/v1/tasks?page=0&size=10&sort=dueAt,asc
 Accept: application/json
 
-### Create a task — publishes TaskCreated event to Kafka topic tasks.events (201 + Location)
+### Create a task - publishes TaskCreated event to Kafka topic tasks.events (201 + Location)
 POST {{host}}/api/v1/tasks
 Content-Type: application/json
 Accept: application/json
@@ -95,10 +79,6 @@ Accept: application/json
   "status": "IN_PROGRESS"
 }
 
-### ============================================================
-### 5. Kafka Audit Log & Poison-Message -> Dead-Letter Topic Demo
-### ============================================================
-
 ### Inspect audit entries written by the idempotent Kafka consumer (200)
 GET {{host}}/api/v1/audit-events
 Accept: application/json
@@ -107,11 +87,7 @@ Accept: application/json
 POST {{host}}/api/v1/events/poison?reason=LiveDefensePoisonDemo
 Accept: application/json
 
-### ============================================================
-### 6. Unified ProblemDetail Error Examples
-### ============================================================
-
-### 400 — Validation failure
+### 400 - Validation failure
 POST {{host}}/api/v1/tasks
 Content-Type: application/json
 Accept: application/json
@@ -122,17 +98,13 @@ Accept: application/json
   "priority": null
 }
 
-### 404 — Non-existent task
+### 404 - Non-existent task
 GET {{host}}/api/v1/tasks/99999
 Accept: application/json
 
-### 409 — Deleting project that still has tasks
+### 409 - Deleting project that still has tasks
 DELETE {{projectUrl}}
 Accept: application/json
-
-### ============================================================
-### 7. Cleanup (204 No Content)
-### ============================================================
 
 ### Delete task (204)
 DELETE {{taskUrl}}

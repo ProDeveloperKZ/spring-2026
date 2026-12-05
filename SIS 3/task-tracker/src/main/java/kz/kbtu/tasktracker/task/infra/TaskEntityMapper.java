@@ -9,7 +9,6 @@ import kz.kbtu.tasktracker.task.domain.TaskWindow;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
-// Converts between Task and TaskEntity (MapStruct)
 @Mapper
 public interface TaskEntityMapper {
 
@@ -18,7 +17,6 @@ public interface TaskEntityMapper {
     @Mapping(target = "labels", expression = "java(new java.util.LinkedHashSet<>(task.getLabels()))")
     TaskEntity toEntity(Task task);
 
-    // Written by hand because Task has no setters
     default Task toDomain(TaskEntity e) {
         return Task.restore(
                 new TaskId(e.getId()),
@@ -35,3 +33,4 @@ public interface TaskEntityMapper {
                 e.getVersion());
     }
 }
+

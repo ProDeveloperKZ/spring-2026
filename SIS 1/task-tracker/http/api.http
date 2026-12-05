@@ -1,16 +1,8 @@
 @host = http://localhost:8080
 
-### ============================================================
-### 1. App Info — proves @ConfigurationProperties & conditional bean
-### ============================================================
-
 ### Get bound configuration and active notification channels (200)
 GET {{host}}/api/v1/info
 Accept: application/json
-
-### ============================================================
-### 2. Projects CRUD (Happy Path)
-### ============================================================
 
 ### List all projects (200)
 GET {{host}}/api/v1/projects
@@ -51,10 +43,6 @@ Accept: application/json
   "description": "Updated description via PUT"
 }
 
-### ============================================================
-### 3. Tasks CRUD & Lifecycle (Happy Path)
-### ============================================================
-
 ### List all tasks (200)
 GET {{host}}/api/v1/tasks
 Accept: application/json
@@ -88,7 +76,7 @@ Idempotency-Key: 11111111-2222-3333-4444-555555555555
     client.global.set("taskId", response.body.id);
 %}
 
-### Retry same POST with same Idempotency-Key — returns same task without duplicate (201)
+### Retry same POST with same Idempotency-Key - returns same task without duplicate (201)
 POST {{host}}/api/v1/tasks
 Content-Type: application/json
 Accept: application/json
@@ -140,16 +128,12 @@ Accept: application/json
   "status": "DONE"
 }
 
-### ============================================================
-### 4. Error Scenarios — Unified ProblemDetail Format
-### ============================================================
-
-### 400 — Empty body
+### 400 - Empty body
 POST {{host}}/api/v1/tasks
 Content-Type: application/json
 Accept: application/json
 
-### 400 — Bean Validation failure (missing/invalid fields)
+### 400 - Bean Validation failure (missing/invalid fields)
 POST {{host}}/api/v1/tasks
 Content-Type: application/json
 Accept: application/json
@@ -161,7 +145,7 @@ Accept: application/json
   "dueAt": "2020-01-01T00:00:00Z"
 }
 
-### 400 — Custom cross-field constraint @ValidTaskWindow (dueAt before startAt)
+### 400 - Custom cross-field constraint @ValidTaskWindow (dueAt before startAt)
 POST {{host}}/api/v1/tasks
 Content-Type: application/json
 Accept: application/json
@@ -174,30 +158,30 @@ Accept: application/json
   "dueAt": "2027-02-09T12:00:00Z"
 }
 
-### 400 — Malformed JSON
+### 400 - Malformed JSON
 POST {{host}}/api/v1/projects
 Content-Type: application/json
 Accept: application/json
 
 { "code": "BROKEN",
 
-### 400 — Wrong path variable type ("abc" for id)
+### 400 - Wrong path variable type ("abc" for id)
 GET {{host}}/api/v1/tasks/abc
 Accept: application/json
 
-### 400 — Method parameter validation (@Positive fails on -5)
+### 400 - Method parameter validation (@Positive fails on -5)
 GET {{host}}/api/v1/tasks/-5
 Accept: application/json
 
-### 404 — Non-existent task id
+### 404 - Non-existent task id
 GET {{host}}/api/v1/tasks/99999
 Accept: application/json
 
-### 404 — Non-existent project id
+### 404 - Non-existent project id
 GET {{host}}/api/v1/projects/99999
 Accept: application/json
 
-### 409 — Duplicate project code
+### 409 - Duplicate project code
 POST {{host}}/api/v1/projects
 Content-Type: application/json
 Accept: application/json
@@ -207,7 +191,7 @@ Accept: application/json
   "name": "Duplicate Code Project"
 }
 
-### 409 — Invalid status transition (DONE -> IN_PROGRESS)
+### 409 - Invalid status transition (DONE -> IN_PROGRESS)
 PATCH {{taskUrl}}/status
 Content-Type: application/json
 Accept: application/json
@@ -216,17 +200,13 @@ Accept: application/json
   "status": "IN_PROGRESS"
 }
 
-### 409 — Deleting a project that still has tasks
+### 409 - Deleting a project that still has tasks
 DELETE {{projectUrl}}
 Accept: application/json
 
-### 406 — Unsupported Accept header
+### 406 - Unsupported Accept header
 GET {{host}}/api/v1/tasks
 Accept: application/xml
-
-### ============================================================
-### 5. Cleanup (204 No Content)
-### ============================================================
 
 ### Delete created task (204)
 DELETE {{taskUrl}}

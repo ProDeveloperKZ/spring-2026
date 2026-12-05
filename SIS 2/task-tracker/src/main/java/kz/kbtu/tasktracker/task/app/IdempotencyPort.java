@@ -12,3 +12,4 @@ public interface IdempotencyPort {
 
     void record(UUID key, TaskId taskId, Instant createdAt);
 }
+

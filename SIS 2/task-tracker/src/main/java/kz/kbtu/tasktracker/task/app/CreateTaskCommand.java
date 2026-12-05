@@ -18,3 +18,4 @@ public record CreateTaskCommand(
         List<String> labels,
         UUID idempotencyKey) {
 }
+

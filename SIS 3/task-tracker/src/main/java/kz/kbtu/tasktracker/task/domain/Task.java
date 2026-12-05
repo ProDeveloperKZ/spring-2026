@@ -8,7 +8,6 @@ import java.util.Locale;
 import java.util.Objects;
 import java.util.Set;
 
-// Task domain model: change it only through its methods (no setters)
 public final class Task {
 
     public static final int MAX_LABELS = 5;
@@ -55,7 +54,6 @@ public final class Task {
         return task;
     }
 
-    // Used by the mapper to rebuild a task loaded from the database
     public static Task restore(TaskId id, ProjectId projectId, String title, String description,
                                TaskPriority priority, TaskStatus status, String assignee, TaskWindow window,
                                Collection<String> labels, Instant createdAt, Instant updatedAt, long version) {
@@ -182,3 +180,4 @@ public final class Task {
         return version;
     }
 }
+

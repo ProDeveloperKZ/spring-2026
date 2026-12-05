@@ -41,7 +41,6 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.context.ApplicationEventPublisher;
 
-// Unit tests with Mockito, no Spring
 @ExtendWith(MockitoExtension.class)
 class TaskServiceTest {
 
@@ -180,3 +179,4 @@ class TaskServiceTest {
                 NOW, NOW, 0);
     }
 }
+

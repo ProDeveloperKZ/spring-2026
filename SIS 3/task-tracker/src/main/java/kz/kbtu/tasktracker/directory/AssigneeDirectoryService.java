@@ -6,7 +6,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
-// Calls the directory with retry, circuit breaker and fallback
 @Service
 public class AssigneeDirectoryService {
 
@@ -34,3 +33,4 @@ public class AssigneeDirectoryService {
         return new AssigneeProfile(username, username, "Directory unavailable (fallback)", "FALLBACK");
     }
 }
+

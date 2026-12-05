@@ -9,7 +9,6 @@ import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
-// Logs how long each service method takes
 @Aspect
 @Component
 @Order(Ordered.HIGHEST_PRECEDENCE)
@@ -32,3 +31,4 @@ class ExecutionTimeAspect {
         }
     }
 }
+

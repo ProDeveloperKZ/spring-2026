@@ -27,3 +27,4 @@ class JpaIdempotencyAdapter implements IdempotencyPort {
         keys.save(new IdempotencyKeyEntity(key, taskId.value(), createdAt));
     }
 }
+

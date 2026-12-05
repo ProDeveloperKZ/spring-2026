@@ -17,3 +17,4 @@ public interface TaskQueries {
 
     List<TaskSummary> listProjection(long projectId);
 }
+

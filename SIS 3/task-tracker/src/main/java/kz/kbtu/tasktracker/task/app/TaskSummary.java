@@ -16,3 +16,4 @@ public record TaskSummary(
         Instant dueAt,
         long labelCount) {
 }
+

@@ -12,3 +12,4 @@ public class DirectoryUnavailableException extends RuntimeException {
         super(message, cause);
     }
 }
+

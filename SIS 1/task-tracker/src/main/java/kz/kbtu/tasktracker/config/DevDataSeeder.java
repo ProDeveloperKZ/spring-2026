@@ -73,3 +73,4 @@ public class DevDataSeeder implements CommandLineRunner {
         log.info("Seeded {} dev projects and {} dev tasks", projects.list().size(), tasks.list(null, null, null).size());
     }
 }
+

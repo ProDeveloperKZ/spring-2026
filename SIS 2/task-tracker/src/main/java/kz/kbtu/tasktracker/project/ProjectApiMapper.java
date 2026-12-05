@@ -7,3 +7,4 @@ public interface ProjectApiMapper {
 
     ProjectResponse toResponse(ProjectEntity entity);
 }
+

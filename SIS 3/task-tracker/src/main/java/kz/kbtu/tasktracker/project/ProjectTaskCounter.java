@@ -4,3 +4,4 @@ public interface ProjectTaskCounter {
 
     long countTasksInProject(long projectId);
 }
+

@@ -22,7 +22,6 @@ import org.mockito.Captor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-// Unit tests with Mockito, no Spring
 @ExtendWith(MockitoExtension.class)
 class ProjectServiceTest {
 
@@ -87,3 +86,4 @@ class ProjectServiceTest {
                 .isInstanceOf(NotFoundException.class);
     }
 }
+

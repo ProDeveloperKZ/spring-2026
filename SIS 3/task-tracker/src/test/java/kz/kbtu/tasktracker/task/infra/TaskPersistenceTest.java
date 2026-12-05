@@ -39,7 +39,6 @@ import org.testcontainers.containers.PostgreSQLContainer;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 
-// Repository tests on real PostgreSQL (Testcontainers)
 @DataJpaTest
 @ActiveProfiles("test")
 @AutoConfigureTestDatabase(replace = Replace.NONE)
@@ -104,21 +103,18 @@ class TaskPersistenceTest {
         stats.clear();
         var naive = queries.listNaive(KBTU.value());
         assertThat(naive).hasSize(5).allSatisfy(s -> assertThat(s.labelCount()).isEqualTo(2L));
-        // N+1: 1 + 1 + 5 queries
         assertThat(stats.getPrepareStatementCount()).isEqualTo(1 + 1 + 5);
 
         em.clear();
         stats.clear();
         var graphed = queries.listWithEntityGraph(KBTU.value());
         assertThat(graphed).hasSize(5).allSatisfy(s -> assertThat(s.labelCount()).isEqualTo(2L));
-        // EntityGraph: 2 queries
         assertThat(stats.getPrepareStatementCount()).isEqualTo(2);
 
         em.clear();
         stats.clear();
         var projected = queries.listProjection(KBTU.value());
         assertThat(projected).hasSize(5).allSatisfy(s -> assertThat(s.labelCount()).isEqualTo(2L));
-        // Projection: 1 query
         assertThat(stats.getPrepareStatementCount()).isEqualTo(1);
     }
 
@@ -181,3 +177,4 @@ class TaskPersistenceTest {
         }).isInstanceOf(OptimisticLockingFailureException.class);
     }
 }
+

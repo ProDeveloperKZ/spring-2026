@@ -6,3 +6,4 @@ public class TaskNotEditableException extends TaskException {
         super("Task " + (id != null ? id.value() : "new") + " in status " + status + " cannot be modified");
     }
 }
+

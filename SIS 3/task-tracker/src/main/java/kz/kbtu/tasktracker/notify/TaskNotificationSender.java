@@ -6,3 +6,4 @@ public interface TaskNotificationSender {
 
     void send(TaskNotification notification);
 }
+

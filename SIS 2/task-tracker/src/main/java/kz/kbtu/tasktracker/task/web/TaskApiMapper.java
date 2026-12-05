@@ -10,7 +10,6 @@ import kz.kbtu.tasktracker.task.domain.TaskWindow;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
-// Converts between API DTOs and the domain model (MapStruct)
 @Mapper
 public interface TaskApiMapper {
 
@@ -52,3 +51,4 @@ public interface TaskApiMapper {
                 r.labels());
     }
 }
+

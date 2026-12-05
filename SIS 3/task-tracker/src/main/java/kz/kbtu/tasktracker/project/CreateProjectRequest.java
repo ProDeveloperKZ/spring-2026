@@ -17,3 +17,4 @@ public record CreateProjectRequest(
         @Schema(example = "Documented API, resilient client and Kafka events")
         @Size(max = 500) String description) {
 }
+

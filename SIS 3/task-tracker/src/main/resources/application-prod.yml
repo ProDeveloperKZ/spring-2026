@@ -1,4 +1,3 @@
-# Production: Swagger is turned off
 springdoc:
   api-docs:
     enabled: false

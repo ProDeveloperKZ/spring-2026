@@ -93,3 +93,4 @@ class JpaTaskQueries implements TaskQueries {
         return PageRequest.of(pageable.getPageNumber(), pageable.getPageSize(), Sort.by(mapped));
     }
 }
+

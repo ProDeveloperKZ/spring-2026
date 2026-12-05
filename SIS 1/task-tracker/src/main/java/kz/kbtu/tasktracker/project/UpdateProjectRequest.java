@@ -13,3 +13,4 @@ public record UpdateProjectRequest(
         @NotBlank @Size(min = 2, max = 100) String name,
         @Size(max = 500) String description) {
 }
+

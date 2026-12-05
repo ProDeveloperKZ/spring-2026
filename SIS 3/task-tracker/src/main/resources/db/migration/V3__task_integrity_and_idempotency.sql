@@ -1,5 +1,3 @@
--- Extra constraints and idempotency keys
--- No two active tasks with the same title in one project
 CREATE UNIQUE INDEX uq_tasks_active_title
     ON tasks (project_id, LOWER(title))
     WHERE status NOT IN ('DONE', 'CANCELLED');

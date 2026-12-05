@@ -6,3 +6,4 @@ public class TooManyLabelsException extends TaskException {
         super("Task " + (id != null ? id.value() : "new") + " cannot have more than " + maxLabels + " labels");
     }
 }
+

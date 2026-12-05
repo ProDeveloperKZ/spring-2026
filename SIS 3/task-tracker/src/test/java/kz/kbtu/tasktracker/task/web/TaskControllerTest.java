@@ -46,7 +46,6 @@ import org.springframework.http.MediaType;
 import org.springframework.orm.ObjectOptimisticLockingFailureException;
 import org.springframework.test.web.servlet.MockMvc;
 
-// Web layer tests with MockMvc
 @WebMvcTest(TaskController.class)
 @Import({ApiErrorHandler.class, TaskApiMapperImpl.class})
 class TaskControllerTest {
@@ -146,7 +145,6 @@ class TaskControllerTest {
 
     @Test
     void enforcesUnifiedProblemDetailErrorContract() throws Exception {
-        // 400: Bean Validation field errors
         mvc.perform(post("/api/v1/tasks")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
@@ -157,7 +155,6 @@ class TaskControllerTest {
                 .andExpect(jsonPath("$.type").value("https://tasktracker.kbtu.kz/errors/validation"))
                 .andExpect(jsonPath("$.errors", hasSize(greaterThanOrEqualTo(3))));
 
-        // 400: due date before start
         mvc.perform(post("/api/v1/tasks")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
@@ -172,14 +169,12 @@ class TaskControllerTest {
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.errors[0].message").value("dueAt must be after startAt"));
 
-        // 400: malformed JSON
         mvc.perform(post("/api/v1/tasks")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{ broken"))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.type").value("https://tasktracker.kbtu.kz/errors/malformed-json"));
 
-        // 400: bad id in path
         mvc.perform(get("/api/v1/tasks/abc"))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.type").value("https://tasktracker.kbtu.kz/errors/type-mismatch"));
@@ -187,14 +182,12 @@ class TaskControllerTest {
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.type").value("https://tasktracker.kbtu.kz/errors/validation"));
 
-        // 404: NotFoundException
         given(service.get(new TaskId(999))).willThrow(new NotFoundException("Task", 999));
         mvc.perform(get("/api/v1/tasks/999"))
                 .andExpect(status().isNotFound())
                 .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON))
                 .andExpect(jsonPath("$.type").value("https://tasktracker.kbtu.kz/errors/not-found"));
 
-        // 409: invalid status change
         given(service.changeStatus(new TaskId(15), TaskStatus.DONE))
                 .willThrow(new InvalidTaskTransitionException(new TaskId(15), TaskStatus.TODO, TaskStatus.DONE));
         mvc.perform(patch("/api/v1/tasks/15/status")
@@ -206,7 +199,6 @@ class TaskControllerTest {
                 .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON))
                 .andExpect(jsonPath("$.type").value("https://tasktracker.kbtu.kz/errors/conflict"));
 
-        // 409: concurrent update
         willThrow(new ObjectOptimisticLockingFailureException("TaskEntity", 15L))
                 .given(service).addLabel(new TaskId(15), "race");
         mvc.perform(post("/api/v1/tasks/15/labels")
@@ -217,9 +209,9 @@ class TaskControllerTest {
                 .andExpect(status().isConflict())
                 .andExpect(jsonPath("$.title").value("Concurrent modification"));
 
-        // 406: wrong Accept header
         given(service.get(new TaskId(15))).willReturn(sampleResult(15, TaskStatus.TODO));
         mvc.perform(get("/api/v1/tasks/15").accept(MediaType.APPLICATION_XML))
                 .andExpect(status().isNotAcceptable());
     }
 }
+

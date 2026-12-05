@@ -1,16 +1,8 @@
 @host = http://localhost:8080
 
-### ============================================================
-### 1. App Info — @ConfigurationProperties & conditional bean
-### ============================================================
-
 ### Get bound configuration and active notification channels (200)
 GET {{host}}/api/v1/info
 Accept: application/json
-
-### ============================================================
-### 2. Projects CRUD (Happy Path)
-### ============================================================
 
 ### List all projects (200)
 GET {{host}}/api/v1/projects
@@ -50,10 +42,6 @@ Accept: application/json
   "name": "SIS 2 Updated Project",
   "description": "Updated description via PUT"
 }
-
-### ============================================================
-### 3. Tasks CRUD, Paging & Labels (Happy Path)
-### ============================================================
 
 ### List tasks paged and sorted by dueAt (200)
 GET {{host}}/api/v1/tasks?page=0&size=10&sort=dueAt,asc
@@ -152,11 +140,7 @@ Accept: application/json
   "status": "DONE"
 }
 
-### ============================================================
-### 4. Error Scenarios — Unified ProblemDetail Format
-### ============================================================
-
-### 400 — Bean Validation failure
+### 400 - Bean Validation failure
 POST {{host}}/api/v1/tasks
 Content-Type: application/json
 Accept: application/json
@@ -167,7 +151,7 @@ Accept: application/json
   "priority": null
 }
 
-### 400 — Custom @ValidTaskWindow failure
+### 400 - Custom @ValidTaskWindow failure
 POST {{host}}/api/v1/tasks
 Content-Type: application/json
 Accept: application/json
@@ -180,15 +164,15 @@ Accept: application/json
   "dueAt": "2027-02-09T12:00:00Z"
 }
 
-### 400 — Wrong path variable type
+### 400 - Wrong path variable type
 GET {{host}}/api/v1/tasks/abc
 Accept: application/json
 
-### 404 — Non-existent task id
+### 404 - Non-existent task id
 GET {{host}}/api/v1/tasks/99999
 Accept: application/json
 
-### 409 — Invalid status transition (DONE -> IN_PROGRESS)
+### 409 - Invalid status transition (DONE -> IN_PROGRESS)
 PATCH {{taskUrl}}/status
 Content-Type: application/json
 Accept: application/json
@@ -197,17 +181,13 @@ Accept: application/json
   "status": "IN_PROGRESS"
 }
 
-### 409 — Deleting a project that still has tasks
+### 409 - Deleting a project that still has tasks
 DELETE {{projectUrl}}
 Accept: application/json
 
-### 406 — Unsupported Accept header
+### 406 - Unsupported Accept header
 GET {{host}}/api/v1/tasks
 Accept: application/xml
-
-### ============================================================
-### 5. Cleanup (204 No Content)
-### ============================================================
 
 ### Delete created task (204)
 DELETE {{taskUrl}}

@@ -29,3 +29,4 @@ public class StartupConfigLogger implements ApplicationRunner {
                 notifier.activeChannels());
     }
 }
+

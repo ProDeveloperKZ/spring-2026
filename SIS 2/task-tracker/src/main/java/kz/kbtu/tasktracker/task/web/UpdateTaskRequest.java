@@ -19,3 +19,4 @@ public record UpdateTaskRequest(
         @NotNull @Future Instant dueAt,
         @Size(max = 5) List<@NotBlank @Size(max = 32) String> labels) implements HasTaskWindow {
 }
+

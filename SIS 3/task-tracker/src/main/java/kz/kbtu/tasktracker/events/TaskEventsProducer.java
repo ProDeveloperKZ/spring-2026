@@ -11,7 +11,6 @@ import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.kafka.support.SendResult;
 import org.springframework.stereotype.Component;
 
-// Sends task events to Kafka (key = taskId)
 @Component
 public class TaskEventsProducer {
 
@@ -57,3 +56,4 @@ public class TaskEventsProducer {
         return poison;
     }
 }
+

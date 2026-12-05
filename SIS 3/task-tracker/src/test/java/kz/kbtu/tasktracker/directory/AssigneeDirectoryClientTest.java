@@ -16,7 +16,6 @@ import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.client.MockRestServiceServer;
 
-// Tests the HTTP client without a real server
 @RestClientTest(AssigneeDirectoryClient.class)
 @Import(DirectoryClientConfig.class)
 class AssigneeDirectoryClientTest {
@@ -62,3 +61,4 @@ class AssigneeDirectoryClientTest {
                 .isInstanceOf(DirectoryClientException.class);
     }
 }
+

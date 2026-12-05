@@ -6,3 +6,4 @@ public class InvalidTaskTransitionException extends TaskException {
         super("Task " + (id != null ? id.value() : "new") + " cannot transition from " + from + " to " + to);
     }
 }
+

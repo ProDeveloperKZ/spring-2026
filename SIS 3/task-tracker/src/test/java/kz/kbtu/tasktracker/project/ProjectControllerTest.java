@@ -75,3 +75,4 @@ class ProjectControllerTest {
                 .andExpect(jsonPath("$.type").value("https://tasktracker.kbtu.kz/errors/conflict"));
     }
 }
+

@@ -10,3 +10,4 @@ public interface TaskAuditRepository extends JpaRepository<TaskAuditEntry, Long>
 
     List<TaskAuditEntry> findByTaskIdOrderByRecordedAtAsc(long taskId);
 }
+

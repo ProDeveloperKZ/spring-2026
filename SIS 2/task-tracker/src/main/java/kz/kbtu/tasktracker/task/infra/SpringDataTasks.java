@@ -15,13 +15,10 @@ import org.springframework.data.repository.query.Param;
 
 public interface SpringDataTasks extends JpaRepository<TaskEntity, Long> {
 
-    // Query generated from the method name
     long countByProjectId(long projectId);
 
-    // Loads labels lazily (can cause N+1)
     List<TaskEntity> findByProjectIdOrderByIdAsc(long projectId);
 
-    // Loads tasks with labels in one query (avoids N+1)
     @EntityGraph(attributePaths = "labels")
     @Query("select t from TaskEntity t where t.projectId = :projectId order by t.id asc")
     List<TaskEntity> findByProjectIdWithLabels(@Param("projectId") long projectId);
@@ -44,7 +41,6 @@ public interface SpringDataTasks extends JpaRepository<TaskEntity, Long> {
             @Param("title") String title,
             @Param("excludeId") Long excludeId);
 
-    // Returns only the needed columns in one query
     @Query("""
             select new kz.kbtu.tasktracker.task.app.TaskSummary(
                 t.id, t.projectId, p.code, t.title, t.priority, t.status,
@@ -58,7 +54,6 @@ public interface SpringDataTasks extends JpaRepository<TaskEntity, Long> {
             """)
     List<TaskSummary> findSummariesByProject(@Param("projectId") long projectId);
 
-    // Paged list with optional filters
     @Query(
             value = """
                     select new kz.kbtu.tasktracker.task.app.TaskSummary(
@@ -85,3 +80,4 @@ public interface SpringDataTasks extends JpaRepository<TaskEntity, Long> {
             @Param("priority") TaskPriority priority,
             Pageable pageable);
 }
+

@@ -74,3 +74,4 @@ class KafkaEventsController {
                 "Inspect " + topicProperties.dltTopic() + " via kafka-console-consumer to verify DLT routing"));
     }
 }
+

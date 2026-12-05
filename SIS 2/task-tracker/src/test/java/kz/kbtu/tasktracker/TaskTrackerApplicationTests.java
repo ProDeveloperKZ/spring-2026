@@ -36,3 +36,4 @@ class TaskTrackerApplicationTests {
         assertThat(context.getBeansOfType(WebhookTaskNotificationSender.class)).isEmpty();
     }
 }
+

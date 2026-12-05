@@ -6,3 +6,4 @@ public class InvalidTaskWindowException extends TaskException {
         super(message);
     }
 }
+

@@ -25,3 +25,4 @@ public record CreateTaskRequest(
         labels = labels == null ? List.of() : List.copyOf(labels);
     }
 }
+

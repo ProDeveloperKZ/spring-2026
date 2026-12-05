@@ -10,3 +10,4 @@ public record ProjectSnapshot(ProjectId id, String code, String name) {
         Objects.requireNonNull(name, "name must not be null");
     }
 }
+

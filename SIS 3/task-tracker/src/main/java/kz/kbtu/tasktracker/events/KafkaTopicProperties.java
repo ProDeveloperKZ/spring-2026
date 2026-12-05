@@ -14,3 +14,4 @@ public record KafkaTopicProperties(
         @Min(1) @DefaultValue("3") int partitions,
         @Min(1) @DefaultValue("3") int concurrency) {
 }
+

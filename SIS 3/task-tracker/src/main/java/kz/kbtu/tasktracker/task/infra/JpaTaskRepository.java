@@ -51,3 +51,4 @@ class JpaTaskRepository implements TaskRepository, ProjectTaskCounter {
         jpa.deleteById(id.value());
     }
 }
+

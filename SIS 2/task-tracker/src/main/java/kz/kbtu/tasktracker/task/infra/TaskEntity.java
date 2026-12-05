@@ -22,7 +22,6 @@ import jakarta.persistence.Version;
 import kz.kbtu.tasktracker.task.domain.TaskPriority;
 import kz.kbtu.tasktracker.task.domain.TaskStatus;
 
-// Database entity for a task (used only in infra)
 @Entity
 @Table(name = "tasks")
 public class TaskEntity {
@@ -108,3 +107,4 @@ public class TaskEntity {
     public Instant getUpdatedAt() { return updatedAt; }
     public void setUpdatedAt(Instant updatedAt) { this.updatedAt = updatedAt; }
 }
+

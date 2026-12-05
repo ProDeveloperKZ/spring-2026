@@ -8,3 +8,4 @@ public interface HasTaskWindow {
 
     Instant dueAt();
 }
+

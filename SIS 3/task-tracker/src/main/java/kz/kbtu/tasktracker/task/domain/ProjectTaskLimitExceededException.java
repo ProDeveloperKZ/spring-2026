@@ -6,3 +6,4 @@ public class ProjectTaskLimitExceededException extends TaskException {
         super("Project " + projectCode + " reached the limit of " + limit + " tasks");
     }
 }
+

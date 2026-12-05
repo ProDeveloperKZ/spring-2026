@@ -25,3 +25,4 @@ public record TaskTrackerProperties(
             @NotBlank @DefaultValue("http://localhost:9000/hooks/tasks") String webhookUrl) {
     }
 }
+

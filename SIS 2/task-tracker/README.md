@@ -1,4 +1,4 @@
-# Task Tracker — INFT3132 Course Project (SIS 2)
+# Task Tracker - INFT3132 Course Project (SIS 2)
 
 Spring Boot 3.3.5 · Java 21 · PostgreSQL 16 · Flyway 10 · MapStruct 1.6 · JUnit 5 / Mockito / MockMvc / Testcontainers · JaCoCo.
 
@@ -7,7 +7,7 @@ Spring Boot 3.3.5 · Java 21 · PostgreSQL 16 · Flyway 10 · MapStruct 1.6 · J
 ```text
 kz.kbtu.tasktracker
 ├── task                 ← rich business rules: hexagonal layers
-│   ├── domain           Task (aggregate root), TaskWindow, TaskId, ProjectId, TaskRepository (port) — no Spring/JPA
+│   ├── domain           Task (aggregate root), TaskWindow, TaskId, ProjectId, TaskRepository (port) - no Spring/JPA
 │   ├── app              TaskService (@Transactional), commands, TaskQueries, ProjectCatalog & IdempotencyPort
 │   ├── infra            TaskEntity, SpringDataTasks, JpaTaskRepository, JpaTaskQueries, TaskEntityMapper (MapStruct)
 │   └── web              TaskController, DTO records, @ValidTaskWindow, TaskApiMapper (MapStruct)
@@ -19,10 +19,10 @@ kz.kbtu.tasktracker
 
 ## Database & Flyway Migrations
 
-* `db/migration/V1__create_core_tables.sql` — `projects`, `tasks`, `task_labels`, pooled sequences (`INCREMENT BY 50`).
-* `db/migration/V2__seed_projects.sql` — baseline reference projects (`KBTU`, `INFRA`).
-* `db/migration/V3__task_integrity_and_idempotency.sql` — PostgreSQL partial unique index `uq_tasks_active_title` + `idempotency_keys`.
-* `db/seed/R__demo_tasks.sql` — repeatable dev-only demo tasks (loaded only when `spring.profiles.active=dev`).
+* `db/migration/V1__create_core_tables.sql` - `projects`, `tasks`, `task_labels`, pooled sequences (`INCREMENT BY 50`).
+* `db/migration/V2__seed_projects.sql` - baseline reference projects (`KBTU`, `INFRA`).
+* `db/migration/V3__task_integrity_and_idempotency.sql` - PostgreSQL partial unique index `uq_tasks_active_title` + `idempotency_keys`.
+* `db/seed/R__demo_tasks.sql` - repeatable dev-only demo tasks (loaded only when `spring.profiles.active=dev`).
 * `spring.jpa.hibernate.ddl-auto: validate` and `spring.jpa.open-in-view: false`.
 
 ## Run Locally

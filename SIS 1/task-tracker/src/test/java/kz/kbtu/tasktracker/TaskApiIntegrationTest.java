@@ -66,7 +66,6 @@ class TaskApiIntegrationTest {
         JsonNode created = objectMapper.readTree(taskJson);
         long taskId = created.get("id").asLong();
 
-        // Retry with same Idempotency-Key returns same task
         mvc.perform(post("/api/v1/tasks")
                         .contentType(MediaType.APPLICATION_JSON)
                         .header("Idempotency-Key", "11111111-2222-3333-4444-555555555555")
@@ -82,7 +81,6 @@ class TaskApiIntegrationTest {
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.id").value(taskId));
 
-        // Update via PUT
         mvc.perform(put("/api/v1/tasks/{id}", taskId)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
@@ -99,7 +97,6 @@ class TaskApiIntegrationTest {
                 .andExpect(jsonPath("$.title").value("Build REST API v1"))
                 .andExpect(jsonPath("$.priority").value("CRITICAL"));
 
-        // Transition status
         mvc.perform(patch("/api/v1/tasks/{id}/status", taskId)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
@@ -108,25 +105,21 @@ class TaskApiIntegrationTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.status").value("IN_PROGRESS"));
 
-        // Delete task -> 204
         mvc.perform(delete("/api/v1/tasks/{id}", taskId))
                 .andExpect(status().isNoContent());
 
-        // Delete now-empty project -> 204
         mvc.perform(delete("/api/v1/projects/{id}", projectId))
                 .andExpect(status().isNoContent());
     }
 
     @Test
     void returnsProblemDetailForValidationAndErrorCases() throws Exception {
-        // 400: empty body
         mvc.perform(post("/api/v1/tasks").contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isBadRequest())
                 .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON))
                 .andExpect(jsonPath("$.type").value("https://tasktracker.kbtu.kz/errors/malformed-json"))
                 .andExpect(jsonPath("$.status").value(400));
 
-        // 400: invalid fields
         mvc.perform(post("/api/v1/tasks")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
@@ -137,7 +130,6 @@ class TaskApiIntegrationTest {
                 .andExpect(jsonPath("$.type").value("https://tasktracker.kbtu.kz/errors/validation"))
                 .andExpect(jsonPath("$.errors", hasSize(greaterThanOrEqualTo(3))));
 
-        // 400: due date before start
         mvc.perform(post("/api/v1/tasks")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
@@ -152,25 +144,21 @@ class TaskApiIntegrationTest {
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.errors[0].message").value("dueAt must be after startAt"));
 
-        // 400: wrong type in path
         mvc.perform(get("/api/v1/tasks/abc"))
                 .andExpect(status().isBadRequest())
                 .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON))
                 .andExpect(jsonPath("$.type").value("https://tasktracker.kbtu.kz/errors/type-mismatch"));
 
-        // 400: negative id
         mvc.perform(get("/api/v1/tasks/-5"))
                 .andExpect(status().isBadRequest())
                 .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON))
                 .andExpect(jsonPath("$.type").value("https://tasktracker.kbtu.kz/errors/validation"));
 
-        // 404: non-existent id
         mvc.perform(get("/api/v1/tasks/99999"))
                 .andExpect(status().isNotFound())
                 .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON))
                 .andExpect(jsonPath("$.type").value("https://tasktracker.kbtu.kz/errors/not-found"));
 
-        // 409: duplicate project code
         mvc.perform(post("/api/v1/projects")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
@@ -186,8 +174,8 @@ class TaskApiIntegrationTest {
                 .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON))
                 .andExpect(jsonPath("$.type").value("https://tasktracker.kbtu.kz/errors/conflict"));
 
-        // 406: wrong Accept header
         mvc.perform(get("/api/v1/tasks").accept(MediaType.APPLICATION_XML))
                 .andExpect(status().isNotAcceptable());
     }
 }
+

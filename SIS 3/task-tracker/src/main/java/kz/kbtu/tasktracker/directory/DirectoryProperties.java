@@ -15,3 +15,4 @@ public record DirectoryProperties(
         @NotNull @DefaultValue("1s") Duration connectTimeout,
         @NotNull @DefaultValue("2s") Duration readTimeout) {
 }
+

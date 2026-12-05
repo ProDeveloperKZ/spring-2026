@@ -6,3 +6,4 @@ public abstract class TaskException extends RuntimeException {
         super(message);
     }
 }
+

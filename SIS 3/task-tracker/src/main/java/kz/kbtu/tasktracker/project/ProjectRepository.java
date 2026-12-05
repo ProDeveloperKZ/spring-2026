@@ -10,3 +10,4 @@ public interface ProjectRepository extends JpaRepository<ProjectEntity, Long> {
 
     boolean existsByCodeIgnoreCaseAndIdNot(String code, long id);
 }
+

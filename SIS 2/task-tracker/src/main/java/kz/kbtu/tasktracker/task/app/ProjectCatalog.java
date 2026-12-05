@@ -9,3 +9,4 @@ public interface ProjectCatalog {
 
     Optional<ProjectSnapshot> find(ProjectId id);
 }
+

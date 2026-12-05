@@ -4,7 +4,6 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.event.TransactionPhase;
 import org.springframework.transaction.event.TransactionalEventListener;
 
-// Sends events to Kafka only after the database commit
 @Component
 class TaskEventKafkaBridge {
 
@@ -19,3 +18,4 @@ class TaskEventKafkaBridge {
         producer.publish(event);
     }
 }
+

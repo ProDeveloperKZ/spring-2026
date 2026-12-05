@@ -6,3 +6,4 @@ public class NotFoundException extends RuntimeException {
         super(resource + " " + id + " not found");
     }
 }
+

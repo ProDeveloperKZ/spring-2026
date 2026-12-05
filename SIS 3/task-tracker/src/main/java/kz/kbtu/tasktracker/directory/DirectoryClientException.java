@@ -8,3 +8,4 @@ public class DirectoryClientException extends RuntimeException {
         super("Directory service rejected lookup for '" + username + "' with status " + status.value());
     }
 }
+

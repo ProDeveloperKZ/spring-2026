@@ -7,7 +7,6 @@ import java.util.UUID;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
-// Remembers processed events to skip duplicates
 @Repository
 public class ProcessedEventRepository {
 
@@ -24,3 +23,4 @@ public class ProcessedEventRepository {
         return inserted == 1;
     }
 }
+

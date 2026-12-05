@@ -11,7 +11,6 @@ import org.springframework.messaging.handler.annotation.Header;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
-// Reads task events from Kafka and saves them to the audit log
 @Component
 public class TaskAuditListener {
 
@@ -63,3 +62,4 @@ public class TaskAuditListener {
                 event.eventType(), event.taskId(), event.eventId(), topic, partition);
     }
 }
+

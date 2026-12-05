@@ -28,7 +28,6 @@ import org.testcontainers.containers.PostgreSQLContainer;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 
-// Tests timeouts, retries, circuit breaker and fallback
 @SpringBootTest
 @ActiveProfiles("test")
 @Testcontainers(disabledWithoutDocker = true)
@@ -128,7 +127,6 @@ class AssigneeDirectoryResilienceTest {
     void opensCircuitBreakerAfterRepeated5xxAndShortCircuitsFurtherCalls() {
         mode.set("ERROR_500");
 
-        // 6 failures -> circuit breaker opens
         assertThat(service.lookup("rassul").source()).isEqualTo("FALLBACK");
         assertThat(service.lookup("rassul").source()).isEqualTo("FALLBACK");
 
@@ -150,3 +148,4 @@ class AssigneeDirectoryResilienceTest {
         assertThat(requestCount.get()).isEqualTo(1);
     }
 }
+

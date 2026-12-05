@@ -22,3 +22,4 @@ public @interface ValidTaskWindow {
 
     Class<? extends Payload>[] payload() default {};
 }
+

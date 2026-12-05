@@ -4,7 +4,6 @@ import org.springframework.http.HttpStatusCode;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 
-// HTTP client for the external assignee directory
 @Component
 public class AssigneeDirectoryClient {
 
@@ -39,3 +38,4 @@ public class AssigneeDirectoryClient {
                 "REMOTE");
     }
 }
+

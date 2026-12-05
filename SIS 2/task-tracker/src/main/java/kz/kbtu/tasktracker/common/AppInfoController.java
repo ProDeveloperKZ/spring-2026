@@ -46,3 +46,4 @@ class AppInfoController {
                 notifier.activeChannels());
     }
 }
+

@@ -1,4 +1,4 @@
-# Task Tracker — INFT3132 Course Project (SIS 3)
+# Task Tracker - INFT3132 Course Project (SIS 3)
 
 Spring Boot 3.3.5 · Java 21 · PostgreSQL 16 · Flyway 10 · MapStruct 1.6 · Spring AOP & Caffeine · Springdoc OpenAPI / Swagger UI · `RestClient` + Resilience4j · Apache Kafka (KRaft) with Idempotent Consumer & Dead-Letter Topic · JUnit 5 / Mockito / MockMvc / Testcontainers / EmbeddedKafka · JaCoCo.
 

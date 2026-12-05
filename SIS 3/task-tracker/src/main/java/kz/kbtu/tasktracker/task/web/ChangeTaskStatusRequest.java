@@ -6,3 +6,4 @@ import kz.kbtu.tasktracker.task.domain.TaskStatus;
 public record ChangeTaskStatusRequest(
         @NotNull TaskStatus status) {
 }
+

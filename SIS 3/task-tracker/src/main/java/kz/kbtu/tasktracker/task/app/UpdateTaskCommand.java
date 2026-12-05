@@ -13,3 +13,4 @@ public record UpdateTaskCommand(
         TaskWindow window,
         List<String> labels) {
 }
+

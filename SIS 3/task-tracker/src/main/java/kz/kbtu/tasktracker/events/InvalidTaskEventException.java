@@ -6,3 +6,4 @@ public class InvalidTaskEventException extends RuntimeException {
         super(message);
     }
 }
+

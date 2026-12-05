@@ -8,3 +8,4 @@ public record TaskId(long value) {
         }
     }
 }
+

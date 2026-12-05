@@ -16,3 +16,4 @@ public record UpdateTaskRequest(
         @NotNull Instant startAt,
         @NotNull @Future Instant dueAt) implements HasTaskWindow {
 }
+

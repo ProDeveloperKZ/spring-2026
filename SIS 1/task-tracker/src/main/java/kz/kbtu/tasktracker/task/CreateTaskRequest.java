@@ -18,3 +18,4 @@ public record CreateTaskRequest(
         Instant startAt,
         @Future Instant dueAt) implements HasTaskWindow {
 }
+

@@ -8,7 +8,6 @@ import kz.kbtu.tasktracker.task.domain.ProjectId;
 import kz.kbtu.tasktracker.task.domain.ProjectSnapshot;
 import org.springframework.stereotype.Component;
 
-// Gives the task module the project data it needs
 @Component
 class ProjectCatalogAdapter implements ProjectCatalog {
 
@@ -24,3 +23,4 @@ class ProjectCatalogAdapter implements ProjectCatalog {
                 .map(p -> new ProjectSnapshot(new ProjectId(p.getId()), p.getCode(), p.getName()));
     }
 }
+
