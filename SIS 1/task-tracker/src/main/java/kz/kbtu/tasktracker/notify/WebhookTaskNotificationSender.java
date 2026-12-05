@@ -6,6 +6,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
 
+// conditional bean: created only if webhook-enabled is true
 @Component("webhook")
 @ConditionalOnProperty(
         prefix = "tasktracker.notifications",

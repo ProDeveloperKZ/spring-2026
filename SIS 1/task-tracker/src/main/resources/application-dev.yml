@@ -1,3 +1,4 @@
+# dev profile: bigger limits, webhook on, debug logs
 tasktracker:
   workspace-name: KBTU Task Tracker (dev)
   max-tasks-per-project: 100

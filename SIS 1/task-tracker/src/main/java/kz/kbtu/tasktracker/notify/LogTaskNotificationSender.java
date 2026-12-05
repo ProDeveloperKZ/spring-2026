@@ -6,6 +6,7 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Component;
 
+// default notification channel, writes events to logs
 @Primary
 @Component("log")
 @ConditionalOnProperty(

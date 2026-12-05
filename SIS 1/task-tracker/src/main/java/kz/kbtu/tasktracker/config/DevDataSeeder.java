@@ -16,6 +16,7 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 
+// loads sample projects and tasks on startup (dev profile only)
 @Component
 @Profile("dev")
 public class DevDataSeeder implements CommandLineRunner {

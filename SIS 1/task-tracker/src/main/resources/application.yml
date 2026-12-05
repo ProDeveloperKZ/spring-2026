@@ -1,3 +1,4 @@
+# base config: dev profile by default, RFC 9457 errors enabled
 spring:
   application:
     name: task-tracker

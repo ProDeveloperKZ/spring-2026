@@ -9,6 +9,7 @@ import java.util.concurrent.atomic.AtomicLong;
 
 import org.springframework.stereotype.Repository;
 
+// simple in-memory storage for SIS 1 (resets on restart)
 @Repository
 public class InMemoryTaskRepository implements TaskRepository {
 

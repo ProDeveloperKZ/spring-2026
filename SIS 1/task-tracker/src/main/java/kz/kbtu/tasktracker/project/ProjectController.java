@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.util.UriComponentsBuilder;
 
+// REST endpoints for projects
 @RestController
 @RequestMapping("/api/v1/projects")
 class ProjectController {
@@ -36,6 +37,7 @@ class ProjectController {
         return projects.get(id);
     }
 
+    // returns 201 + Location header
     @PostMapping
     ResponseEntity<ProjectResponse> create(
             @Valid @RequestBody CreateProjectRequest request,
@@ -54,6 +56,7 @@ class ProjectController {
         return projects.update(id, request);
     }
 
+    // returns 204 if deleted, 409 if project still has tasks
     @DeleteMapping("/{id}")
     ResponseEntity<Void> delete(@PathVariable @Positive long id) {
         projects.delete(id);

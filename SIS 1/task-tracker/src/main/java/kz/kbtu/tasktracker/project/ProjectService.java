@@ -10,6 +10,7 @@ import kz.kbtu.tasktracker.common.NotFoundException;
 import kz.kbtu.tasktracker.task.TaskRepository;
 import org.springframework.stereotype.Service;
 
+// business rules for projects
 @Service
 public class ProjectService {
 
@@ -37,6 +38,7 @@ public class ProjectService {
 
     public ProjectResponse create(CreateProjectRequest req) {
         String normalizedCode = req.code().trim().toUpperCase(Locale.ROOT);
+        // block duplicate project codes (409)
         projects.findByCodeIgnoreCase(normalizedCode).ifPresent(existing -> {
             throw new ConflictException("Project with code '" + normalizedCode + "' already exists");
         });
@@ -68,6 +70,7 @@ public class ProjectService {
     public void delete(long id) {
         projects.findById(id)
                 .orElseThrow(() -> new NotFoundException("Project", id));
+        // cannot delete project while it has tasks (409)
         if (tasks.countByProjectId(id) > 0) {
             throw new ConflictException("Project " + id + " cannot be deleted while it still has tasks");
         }

@@ -22,6 +22,7 @@ import org.springframework.web.method.annotation.HandlerMethodValidationExceptio
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
+// catches all errors and returns unified ProblemDetail JSON
 @RestControllerAdvice
 class ApiErrorHandler extends ResponseEntityExceptionHandler {
 
@@ -31,16 +32,19 @@ class ApiErrorHandler extends ResponseEntityExceptionHandler {
     record FieldViolation(String field, String message) {
     }
 
+    // 404 when resource id does not exist
     @ExceptionHandler(NotFoundException.class)
     ProblemDetail handleNotFound(NotFoundException ex) {
         return problem(HttpStatus.NOT_FOUND, "not-found", "Resource not found", ex.getMessage());
     }
 
+    // 409 for duplicate code, bad status move, non-empty project
     @ExceptionHandler(ConflictException.class)
     ProblemDetail handleConflict(ConflictException ex) {
         return problem(HttpStatus.CONFLICT, "conflict", "Resource conflict", ex.getMessage());
     }
 
+    // 400 with list of invalid fields from @Valid
     @Override
     protected ResponseEntity<Object> handleMethodArgumentNotValid(
             MethodArgumentNotValidException ex,
@@ -85,6 +89,7 @@ class ApiErrorHandler extends ResponseEntityExceptionHandler {
         return ResponseEntity.badRequest().headers(headers).body(pd);
     }
 
+    // 400 when body is empty or JSON is broken
     @Override
     protected ResponseEntity<Object> handleHttpMessageNotReadable(
             HttpMessageNotReadableException ex,
@@ -119,6 +124,7 @@ class ApiErrorHandler extends ResponseEntityExceptionHandler {
         return ResponseEntity.badRequest().headers(headers).body(pd);
     }
 
+    // 500 fallback for unexpected errors
     @ExceptionHandler(Exception.class)
     ProblemDetail handleUnexpected(Exception ex, HttpServletRequest request) {
         log.error("Unhandled error while processing {} {}", request.getMethod(), request.getRequestURI(), ex);

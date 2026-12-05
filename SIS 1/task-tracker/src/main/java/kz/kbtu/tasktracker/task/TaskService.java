@@ -16,6 +16,7 @@ import kz.kbtu.tasktracker.project.Project;
 import kz.kbtu.tasktracker.project.ProjectRepository;
 import org.springframework.stereotype.Service;
 
+// business rules for tasks
 @Service
 public class TaskService {
 
@@ -26,6 +27,7 @@ public class TaskService {
     private final TaskTrackerProperties properties;
     private final Clock clock;
 
+    // dependencies injected via constructor into final fields
     public TaskService(TaskRepository tasks,
                        ProjectRepository projects,
                        IdempotencyStore idempotency,
@@ -59,6 +61,7 @@ public class TaskService {
     }
 
     public TaskResponse create(CreateTaskRequest req, UUID idempotencyKey) {
+        // same Idempotency-Key returns existing task, no duplicate
         if (idempotencyKey != null) {
             return idempotency.computeIfAbsent(idempotencyKey, () -> createTask(req));
         }
@@ -69,6 +72,7 @@ public class TaskService {
         Project project = projects.findById(req.projectId())
                 .orElseThrow(() -> new NotFoundException("Project", req.projectId()));
 
+        // enforce max tasks limit from config (409)
         if (tasks.countByProjectId(project.id()) >= properties.maxTasksPerProject()) {
             throw new ConflictException("Project " + project.code()
                     + " reached the limit of " + properties.maxTasksPerProject() + " tasks");
@@ -135,6 +139,7 @@ public class TaskService {
                 .orElseThrow(() -> new NotFoundException("Project", existing.getProjectId()));
 
         Instant now = Instant.now(clock);
+        // throws 409 if status move is not allowed
         Task transitioned = existing.transitionTo(newStatus, now);
         if (transitioned != existing) {
             transitioned = tasks.save(transitioned);

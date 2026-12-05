@@ -3,6 +3,7 @@ package kz.kbtu.tasktracker.task;
 import java.util.List;
 import java.util.Optional;
 
+// repo interface so we can swap memory for Postgres in SIS 2
 public interface TaskRepository {
 
     Task save(Task task);

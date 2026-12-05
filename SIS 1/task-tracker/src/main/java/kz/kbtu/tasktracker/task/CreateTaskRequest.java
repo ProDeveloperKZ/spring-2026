@@ -8,6 +8,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
 
+// input DTO: client sends fields, validated before service runs
 @ValidTaskWindow
 public record CreateTaskRequest(
         @NotNull @Positive Long projectId,
@@ -15,6 +16,7 @@ public record CreateTaskRequest(
         @Size(max = 1000) String description,
         @NotNull TaskPriority priority,
         @Size(max = 80) String assignee,
+        // @ValidTaskWindow checks dueAt is after startAt
         Instant startAt,
         @Future Instant dueAt) implements HasTaskWindow {
 }

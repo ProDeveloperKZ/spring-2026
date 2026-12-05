@@ -1,3 +1,4 @@
+# test profile: smaller limits, webhook off, no demo data
 tasktracker:
   workspace-name: KBTU Task Tracker (test)
   max-tasks-per-project: 10

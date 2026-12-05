@@ -20,12 +20,14 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.util.UriComponentsBuilder;
 
+// REST endpoints for tasks (thin layer, no business logic)
 @RestController
 @RequestMapping("/api/v1/tasks")
 class TaskController {
 
     private final TaskService tasks;
 
+    // constructor DI, no @Autowired needed
     TaskController(TaskService tasks) {
         this.tasks = tasks;
     }
@@ -43,6 +45,7 @@ class TaskController {
         return tasks.get(id);
     }
 
+    // creates task, returns 201 + Location header
     @PostMapping
     ResponseEntity<TaskResponse> create(
             @RequestHeader(value = "Idempotency-Key", required = false) UUID idempotencyKey,
@@ -62,6 +65,7 @@ class TaskController {
         return tasks.update(id, request);
     }
 
+    // moves task status (TODO -> IN_PROGRESS -> DONE)
     @PatchMapping("/{id}/status")
     TaskResponse changeStatus(
             @PathVariable @Positive long id,
@@ -69,6 +73,7 @@ class TaskController {
         return tasks.changeStatus(id, request.status());
     }
 
+    // deletes task, returns 204 No Content
     @DeleteMapping("/{id}")
     ResponseEntity<Void> delete(@PathVariable @Positive long id) {
         tasks.delete(id);
